@@ -9,16 +9,19 @@
 <body>
     <h1>掲示板</h1>
     <h2>{{ topic.name }}</h2>
-    <tr>
-        <th>投稿内容</th>
-        <th>投稿日時</th>
-    </tr>
-    {% for message in massages %}
+    <table>
         <tr>
-            <td>{{ message.context }}</td>
-            <td>{{ message.created_at }}</td>
+            <th>投稿内容</th>
+            <th>投稿日時</th>
         </tr>
-    {% endfor %}
+        {% for message in messages %}
+            <tr>
+                <td>{{ message.content }}</td>
+                <td>{{ message.created_at }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    
 </body>
 
 </html>

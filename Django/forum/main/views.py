@@ -14,7 +14,7 @@ def forum(request, topic_id):
     topic = Topic.objects.get(id=topic_id)
     messages = Message.objects.filter(topic=topic).order_by('created_at')
     context = {
-        "topic_id":topic_id,
+        "topic":topic,
         "messages": messages,
     }
     return render(request, "main/forum.html", context)
