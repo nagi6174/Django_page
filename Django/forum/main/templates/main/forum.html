@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Forum アプリケーション</title>
+</head>
+
+<body>
+    <h1>掲示板</h1>
+    <h2>{{ topic.name }}</h2>
+    <tr>
+        <th>投稿内容</th>
+        <th>投稿日時</th>
+    </tr>
+    {% for message in massages %}
+        <tr>
+            <td>{{ message.context }}</td>
+            <td>{{ message.created_at }}</td>
+        </tr>
+    {% endfor %}
+</body>
+
+</html>
