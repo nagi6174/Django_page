@@ -13,6 +13,12 @@ def index(request):
 def forum(request, topic_id):
     topic = Topic.objects.get(id=topic_id)
     messages = Message.objects.filter(topic=topic).order_by('created_at')
+    if request.method == "POST":
+        message = request.POST["message"]
+        Message.objects.create(
+            topic=topic,
+            content=message,
+        )
     context = {
         "topic":topic,
         "messages": messages,
